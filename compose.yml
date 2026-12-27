@@ -38,7 +38,7 @@ services:
   clickhouse:
     labels:
       org.springframework.boot.ignore: "true"
-    image: clickhouse/clickhouse-server:latest
+    image: clickhouse/clickhouse-server:26.12.8.12
     ports:
       - '8123:8123'
       - '9000:9000'
