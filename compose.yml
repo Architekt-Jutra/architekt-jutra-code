@@ -38,7 +38,7 @@ services:
   clickhouse:
     labels:
       org.springframework.boot.ignore: "true"
-    image: clickhouse/clickhouse-server:latest
+    image: clickhouse/clickhouse-server:26.12.8.12
     ports:
       - '8123:8123'
       - '9000:9000'
@@ -48,7 +48,7 @@ services:
       CLICKHOUSE_USER: default
       CLICKHOUSE_PASSWORD: clickhouse
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8123/ping"]
+      test: ["CMD", "clickhouse", "client", "--query", "SELECT 1"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -173,7 +173,7 @@ services:
     ports:
       - '5002:3000'
     healthcheck:
-      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:3000/health')\""]
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:3000/health', timeout=3)\""]
       interval: 15s
       timeout: 5s
       retries: 10
@@ -186,7 +186,7 @@ services:
     ports:
       - '5001:3000'
     healthcheck:
-      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:3000/health')\""]
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:3000/health', timeout=3)\""]
       interval: 15s
       timeout: 5s
       retries: 10
@@ -235,7 +235,7 @@ services:
       presidio-anonymizer:
         condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:4000/health/liveliness')\""]
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:4000/health/liveliness', timeout=3)\""]
       interval: 15s
       timeout: 5s
       retries: 5

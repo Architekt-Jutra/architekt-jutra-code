@@ -5,12 +5,8 @@ cd "$(dirname "$0")"
 
 # --- Docker Compose ---
 echo "Ensuring docker-compose services are up..."
-if docker compose ps --status running 2>/dev/null | grep -q postgres; then
-  echo "  Services already running."
-else
-  docker compose up -d --wait
-  echo "  Postgres, LiteLLM, and Langfuse started."
-fi
+docker compose up -d --wait
+echo "  All services healthy."
 
 # --- Cleanup on exit ---
 cleanup() {
@@ -27,8 +23,7 @@ echo "Starting host app..."
 
 # --- MCP app (Spring Boot) ---
 echo "Starting MCP app..."
-cd mcp-server
-./mvnw -q spring-boot:run &
+(cd mcp-server && ./mvnw -q spring-boot:run) &
 
 # --- Plugins ---
 for dir in plugins/*/; do
